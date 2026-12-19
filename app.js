@@ -1,0 +1,152 @@
+const $ = (selector) => document.querySelector(selector);
+const theme = $("#theme");
+function setTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  theme.setAttribute("aria-pressed", dark);
+}
+try {
+  setTheme(localStorage.theme === "dark");
+} catch {}
+theme.onclick = () => {
+  setTheme(!document.body.classList.contains("dark"));
+  try {
+    localStorage.theme = document.body.classList.contains("dark")
+      ? "dark"
+      : "light";
+  } catch {}
+};
+const menu = $("#menu"),
+  nav = $("nav");
+function toggleMenu(open) {
+  nav.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+  if (open) nav.firstElementChild.focus();
+}
+menu.onclick = () => toggleMenu(!nav.classList.contains("open"));
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target)) toggleMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav.classList.contains("open")) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+const paths = [...document.querySelectorAll(".paths button")];
+const skills = [
+  $("#skills").textContent,
+  "SQL · Power BI · Excel · Tableau · Figma · Product metrics · User research",
+  "Mineral and metallurgical engineering · Data validation · Inspection planning · Competitive analysis",
+];
+paths.forEach(
+  (button, index) =>
+    (button.onclick = () => {
+      paths.forEach((item) =>
+        item.setAttribute("aria-pressed", item === button),
+      );
+      $("#skills").textContent = skills[index];
+      document.querySelectorAll("article").forEach((item, i) => {
+        item.hidden = index !== 0 && Math.floor(i / 2) !== index - 1;
+        item.classList.toggle("show", !item.hidden);
+      });
+    }),
+);
+document.querySelectorAll("dialog").forEach((dialog) => {
+  const close = document.createElement("button");
+  close.className = "close";
+  close.setAttribute("aria-label", "Close");
+  close.textContent = "×";
+  close.onclick = () => dialog.close();
+  dialog.prepend(close);
+  const title = dialog.querySelector("h2,h3");
+  title.id = dialog.id + "Title";
+  dialog.setAttribute("aria-labelledby", title.id);
+});
+document.querySelectorAll("[data-open]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      if (nav.classList.contains("open")) menu.focus();
+      $("#" + button.dataset.open).showModal();
+    }),
+);
+const player = $("#player");
+player.onclose = () => player.querySelector("iframe")?.remove();
+document.querySelectorAll("[data-video]").forEach((button) => {
+  const id = button.dataset.video,
+    title = button.textContent;
+  const frame = document.createElement("div"),
+    img = new Image();
+  img.loading = "lazy";
+  img.alt = "";
+  img.onerror = () => img.remove();
+  img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  frame.append(img);
+  button.prepend(frame);
+  button.onclick = () => {
+    const video = document.createElement("iframe");
+    video.title = title;
+    video.allow = "autoplay; encrypted-media; picture-in-picture";
+    video.allowFullscreen = true;
+    video.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    player.querySelector("h3").textContent = title;
+    player.querySelector("a").href = "https://youtu.be/" + id;
+    player.querySelector("a").before(video);
+    player.showModal();
+  };
+});
+
+const tier = $("#tier"),
+  category = $("#category");
+for (const select of [tier, category]) {
+  for (const value of [...new Set(groups.map((row) => row[select.id]))].sort())
+    select.add(new Option(value, value));
+  select.onchange = renderSales;
+}
+function renderSales() {
+  const outlets = new Map();
+  let count = 0,
+    sales = 0,
+    ratings = 0;
+  for (const row of groups) {
+    if (
+      (tier.value && tier.value !== row.tier) ||
+      (category.value && category.value !== row.category)
+    )
+      continue;
+    count += row.count;
+    ratings += row.ratings;
+    sales += row.sales;
+    outlets.set(row.outlet, (outlets.get(row.outlet) || 0) + row.sales);
+  }
+  const money = (value) =>
+    "$" + value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  const ranking = $("#ranking");
+  ranking.replaceChildren();
+  const summary = $("#summary");
+  summary.replaceChildren();
+  if (!count) {
+    summary.textContent = "No matching records";
+    return;
+  }
+  for (const [label, value] of [
+    ["Sales", money(sales)],
+    ["Per outlet", money(sales / outlets.size)],
+    ["Records", count.toLocaleString("en-US")],
+    ["Avg. rating", (ratings / count).toFixed(2)],
+  ]) {
+    const metric = document.createElement("div");
+    const number = document.createElement("strong");
+    number.textContent = value;
+    metric.append(label, number);
+    summary.append(metric);
+  }
+  const peak = Math.max(...outlets.values());
+  for (const [id, total] of [...outlets].sort((a, b) => b[1] - a[1])) {
+    const line = document.createElement("div");
+    const bar = document.createElement("span");
+    bar.style.width = (100 * total) / peak + "%";
+    line.append(id, bar, money(total));
+    ranking.append(line);
+  }
+}
+renderSales();

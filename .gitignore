@@ -1,0 +1,13 @@
+node_modules/
+qa/*
+!qa/.gitkeep
+original/
+docs/
+PROJECT_STATUS.md
+.env*
+*.docx
+*.xlsx
+*.pbix
+*.zip
+*.pdf
+!dist/Indu-Patel-profile.pdf

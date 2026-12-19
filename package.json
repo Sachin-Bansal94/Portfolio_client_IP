@@ -1,0 +1,18 @@
+{
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6"
+  },
+  "scripts": {
+    "build": "node build.mjs && node export.mjs",
+    "test": "node test.mjs",
+    "audit": "node audit.mjs",
+    "lint": "prettier --check *.mjs app.js style.css index.html"
+  }
+}
