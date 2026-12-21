@@ -44,24 +44,26 @@ await sharp("assets/irctc.png")
   .extract({ left: 0, top: 1990, width: 1100, height: 610 })
   .webp()
   .toFile("dist/rail.webp");
-const url = process.env.SITE_URL ? new URL("/", process.env.SITE_URL).href : "";
+const url = new URL("/", process.env.SITE_URL || "https://indupatel.pages.dev/")
+  .href;
+const locations = [];
 for (const page of approved.pages) {
-  const canonical = url + (page === "index.html" ? "" : page);
-  let html = readFileSync(page, "utf8").replaceAll("BASE_URL", url);
-  if (url) {
-    html = html.replace(
+  const slug = url.endsWith(".pages.dev/") ? page.replace(/\.html$/, "") : page;
+  const canonical = url + (page === "index.html" ? "" : slug);
+  locations.push(`<url><loc>${canonical}</loc></url>`);
+  const html = readFileSync(page, "utf8")
+    .replaceAll("BASE_URL", url)
+    .replace(
       "</head>",
       `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"></head>`,
     );
-    writeFileSync(
-      "dist/sitemap.xml",
-      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}</loc></url><url><loc>${url}lab.html</loc></url></urlset>`,
-    );
-  }
-  writeFileSync(
-    "dist/robots.txt",
-    "User-agent: *\nAllow: /" +
-      (url ? "\nSitemap: " + url + "sitemap.xml" : ""),
-  );
   writeFileSync("dist/" + page, html);
 }
+writeFileSync(
+  "dist/sitemap.xml",
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations.join("")}</urlset>`,
+);
+writeFileSync(
+  "dist/robots.txt",
+  `User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`,
+);

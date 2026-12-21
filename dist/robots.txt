@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://indupatel.pages.dev/sitemap.xml
