@@ -41,27 +41,28 @@ const thumbnail = (f) =>
   `<img loading="lazy" src="https://i.ytimg.com/vi/${f.id}/hqdefault.jpg" alt="" width="480" height="360">`;
 export function studio() {
   return `<section class="wrap" id="youtube" aria-labelledby="studio-heading">
- <div class="studioHead"><div><div class="label">04 &nbsp; / &nbsp; Creator studio</div>
- <h2 id="studio-heading">Life at <em>IIT</em></h2></div>
- <div class="channelStats"><div><strong>934</strong>Subscribers</div><div><strong>241</strong>Videos</div>${source}</div></div>
+ <div class="studioHead"><h3 id="studio-heading">YouTube channel</h3><span>934 subscribers · 241 videos</span>${source}</div>
  <div class="deck">
  <div class="screen">
- ${playlist.map((f, i) => `<button class="video" data-video="${f.id}" ${i ? "hidden" : ""} aria-label="Play · ${f.duration} ${f.title}"><span class="playText">Play · ${f.duration}</span><span class="filmTitle">${f.title}</span></button>`).join("")}
+ ${playlist.map((f, i) => `<button class="video" data-video="${f.id}" ${i ? "hidden" : ""} aria-label="Play · ${f.duration} ${f.title}"><div><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${f.id}/${f.id === "Z1D6tPSXeGw" ? "hqdefault" : "maxresdefault"}.jpg"></div><span class="playText">Play · ${f.duration}</span><span class="filmTitle">${f.title}</span></button>`).join("")}
  <div class="transport"><div aria-live="polite" class="trackName">01 / ${number(playlist.length - 1)} · ${playlist[0].title}</div><button aria-label="Previous video">←</button><button aria-label="Next video">→</button></div>
  </div>
- <div class="queue"><div class="queueHead">Campus playlist <span>${Math.floor(duration / 60)} min ${duration % 60} sec</span></div>
+ <div class="queue"><div class="queueHead">Selected uploads <span>${Math.floor(duration / 60)} min ${duration % 60} sec</span></div>
  ${playlist.map((f, i) => `<button class="cue" aria-pressed="${i === 0}" data-name="${f.title}"><span class="cueNum">${number(i)}</span><span class="still">${thumbnail(f)}</span><span class="cueText">${f.title}<span>${f.topic} · ${f.duration}</span></span><span class="cueViews">${f.views}<span>views</span></span></button>`).join("")}
- <a class="channelLink" href="${channel}">Visit my YouTube channel ↗</a></div>
+ <a class="channelLink" href="${channel}">View channel ↗</a></div>
  </div>
- <a class="labPrompt" href="lab.html#compare"><span><span aria-hidden="true">↗</span> Which video drew the most views?</span><span>Compare the three in Creator Lab →</span></a>
  </section>`;
+}
+export function labFigure() {
+  const peak = Math.max(...films.map(views));
+  return `<div class="labFigure"><small>Public views / 3 selected videos</small>${films.map((f) => `<div>${f.title}<strong>${f.views}</strong><span style="width:${(100 * views(f)) / peak}%"></span></div>`).join("")}${source}</div>`;
 }
 export function comparison() {
   const maxViews = Math.max(...films.map(views)),
     maxTime = Math.max(...films.map(seconds));
   return `<section id="compare" aria-labelledby="compare-title">
-<div class="label">01 / Public video comparison</div>
-<h2 id="compare-title">Three videos, <em>two measures</em></h2>
+<div class="label">Public sample · YouTube</div>
+<h2 id="compare-title">Content comparison</h2>
 <fieldset class="comparison"><legend class="sr">Compare the featured videos by</legend>
 <input type="radio" name="measure" id="byViews" checked><label for="byViews">Views</label>
 <input type="radio" name="measure" id="byTime"><label for="byTime">Runtime</label>

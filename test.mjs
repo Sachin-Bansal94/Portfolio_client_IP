@@ -1,4 +1,4 @@
-﻿import { launch } from "./browser.mjs";
+import { launch } from "./browser.mjs";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import sharp from "sharp";
@@ -13,7 +13,9 @@ try {
   p.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  p.on("requestfailed", (r) => errors.push(r.url().split("?")[0]));
+  p.on("requestfailed", (r) =>
+    errors.push([r.url().split("?")[0], r.failure()?.errorText]),
+  );
   const shot = async (name, selector) => {
     const image = selector
       ? await p.locator(selector).screenshot()
@@ -70,13 +72,13 @@ try {
   };
   await audit("dark");
   await p.click("#theme");
-  for (const [i, name] of ["work", "analytics", "engineering"].entries()) {
+  for (const [i, name] of ["work", "analytics", "design"].entries()) {
     await p.locator(".paths button").nth(i).click();
-    assert.equal(await p.locator("article:visible").count(), i ? 2 : 4);
+    assert.equal(await p.locator("article:visible").count(), [3, 2, 1][i]);
     await shot(name, "#work");
   }
   await p.click(".paths button");
-  for (const id of ["sales", "rail", "mining", "bp", "overview"]) {
+  for (const id of ["sales", "customer", "rail", "mining", "bp", "overview"]) {
     await p
       .locator('[data-open="' + id + '"]')
       .first()
@@ -98,6 +100,17 @@ try {
     await shot(id, "#" + id);
   }
   await audit("light");
+  assert.equal(
+    await p
+      .locator("img")
+      .evaluateAll(
+        (imgs) =>
+          imgs.filter(
+            (i) => i.getClientRects().length && i.complete && !i.naturalWidth,
+          ).length,
+      ),
+    0,
+  );
   await p.click("#beyond button");
   await p.waitForTimeout(5500);
   await shot("player");

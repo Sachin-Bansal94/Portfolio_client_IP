@@ -2,7 +2,6 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource/instrument-serif": "^5.3.1",
     "chrome-launcher": "^1.2.3",
     "lighthouse": "^13.9.1",
     "playwright": "^1.66.1",

@@ -3,33 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Indu Patel — Product Analytics & Engineering</title>
+    <title>
+      Indu Patel | Product Analytics & Engineering · IIT (ISM) Dhanbad
+    </title>
     <meta
       name="description"
-      content="Explore Indu Patel’s Power BI analysis, IRCTC design study, engineering internships and stories from IIT (ISM) Dhanbad."
+      content="Indu Patel’s portfolio of product analytics, business intelligence and engineering projects, including Power BI sales analysis, Customer360 and IRCTC research."
     />
     <meta
       property="og:title"
-      content="Indu Patel — Analyst, engineer & storyteller"
+      content="Indu Patel | Product Analytics & Engineering"
     />
-    <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="From quick-commerce data to the Josh Talks stage. Selected work and stories from IIT (ISM) Dhanbad."
+      content="Explore product research, machine learning and business intelligence projects by an IIT (ISM) Dhanbad engineering student."
     />
+    <meta property="og:type" content="website" />
     <meta property="og:image" content="BASE_URLshare.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="BASE_URLshare.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="preload"
       href="sans.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="italic.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -45,11 +40,16 @@
             "@type": "Person",
             "@id": "#indu",
             "name": "Indu Patel",
+            "image": "BASE_URLprofile.webp",
             "email": "iamindupatel@gmail.com",
             "affiliation": {
               "@type": "CollegeOrUniversity",
               "name": "IIT (ISM) Dhanbad"
-            }
+            },
+            "sameAs": [
+              "https://github.com/indupatel65",
+              "https://www.linkedin.com/in/indu-patel-181925290/"
+            ]
           },
           {
             "@type": "CreativeWork",
@@ -58,7 +58,7 @@
           },
           {
             "@type": "CreativeWork",
-            "name": "IRCTC independent redesign concept",
+            "name": "Independent IRCTC redesign",
             "creator": { "@id": "#indu" }
           }
         ]
@@ -66,24 +66,24 @@
     </script>
   </head>
   <body id="top">
-    <a class="skip" href="#work">Skip to work</a>
+    <a href="#work" class="skip">Skip to projects</a>
     <header>
       <div class="wrap bar">
-        <a href="#top" class="brand"
-          ><img src="mark.svg" alt="" width="40" height="40" />Indu Patel</a
+        <a class="brand" href="#top"
+          ><img width="34" height="34" alt="" src="mark.svg" />Indu Patel</a
         >
         <nav id="nav">
-          <a href="#work">Work</a><a href="lab.html">Creator Lab</a
-          ><a href="#journey">Journey</a><a href="#beyond">Stories</a
-          ><a href="#about">About</a
-          ><button data-open="overview">Recruiter view</button>
+          <a href="#work">Projects</a><a href="#journey">Experience</a
+          ><a href="#skills">Skills</a><a href="lab.html">Analytics Lab</a
+          ><a href="#about">About</a><a href="#contact">Contact</a>
         </nav>
         <div class="tools">
           <button id="theme" aria-label="Dark theme" aria-pressed="false">
             <svg viewBox="0 0 24 24">
               <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z" />
-            </svg></button
-          ><a class="pill" href="#contact">Let's talk <span>↗</span></a
+            </svg>
+          </button>
+          <button class="pill outline" data-open="overview">Résumé ↗</button
           ><button
             id="menu"
             aria-expanded="false"
@@ -97,247 +97,335 @@
     </header>
     <main>
       <div class="intro">
-        <div class="stage wrap">
-          <h1><span>Indu</span> <em>Patel</em></h1>
-          <div class="arch">
-            <img
-              src="indu.webp"
-              srcset="indu-sm.webp 520w, indu.webp 1000w"
-              sizes="(max-width:760px) 76vw, 34vw"
-              alt="Indu Patel under rose-coloured arches"
-              width="1000"
-              height="1200"
-              fetchpriority="high"
-            />
+        <div class="wrap hero">
+          <div class="identity">
+            <div class="status"><i></i> Seeking product analyst roles</div>
+            <h1>Indu Patel<span>.</span></h1>
+            <div class="specialty">Product analytics & engineering</div>
           </div>
-          <div class="leftnote label">
-            IIT (ISM) Dhanbad <br />Class of 2027
-          </div>
-          <div class="rightnote">
-            Engineering student. <br />Future product analyst.
-          </div>
-          <div class="actions">
-            <a href="#work" class="pill">Explore work ↓</a
-            ><button class="pill outline" data-open="overview">
-              View résumé ↗
-            </button>
-          </div>
-        </div>
-        <div
-          class="facetsNav wrap"
-          role="group"
-          aria-label="Explore my work by role"
-        >
-          <button aria-pressed="true">
-            <small>01</small
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 20h18M5 16v-5m5 5V4m5 12V9m5 7V2" /></svg
-            >Analyst
-          </button>
-          <button aria-pressed="false">
-            <small>02</small
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10" /></svg
-            >Engineer
-          </button>
-          <button aria-pressed="false">
-            <small>03</small
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-8v6" /></svg
-            >Creator
-          </button>
-        </div>
-        <div class="route wrap" aria-live="polite">
-          <span>How does outlet count change the sales story?</span
-          ><a href="#work">Explore analysis ↘</a>
-        </div>
-      </div>
-      <section id="work" class="wrap">
-        <div class="label">01 &nbsp; / &nbsp; Portfolio</div>
-        <h2>Selected <em>work</em></h2>
-        <div class="paths" role="group" aria-label="Choose career pathway">
-          <button aria-pressed="true">All work</button
-          ><button aria-pressed="false">Product analytics</button
-          ><button aria-pressed="false">Engineering & research</button>
-        </div>
-        <p id="skills" aria-live="polite">
-          Power BI · Figma · Engineering data · Market research
-        </p>
-        <div class="grid">
-          <article>
-            <button data-open="sales">
-              <div class="preview gold">
-                <img
-                  loading="lazy"
-                  width="1311"
-                  height="748"
-                  src="assets/dashboard.png"
-                  alt="Blinkit Power BI dashboard"
-                />
-              </div>
-              <small>01 / Power BI</small>Which outlets lead sales? ↗<span
-                >Compare 8,523 records across ten outlets.</span
-              >
-            </button>
-          </article>
-          <article>
-            <button data-open="rail">
-              <div class="preview lilac">
-                <img
-                  loading="lazy"
-                  width="1100"
-                  height="610"
-                  src="rail.webp"
-                  alt="Mobile home and train screens"
-                />
-              </div>
-              <small>02 / Product design</small>A clearer route to booking
-              ↗<span>Follow a first-time passenger through IRCTC.</span>
-            </button>
-          </article>
-          <article>
-            <button data-open="bp">
-              <small>03 / Integrity management</small>Engineering data at bp
-              ↗<span>Data validation & inspection planning</span>
-            </button>
-          </article>
-          <article>
-            <button data-open="mining">
-              <small>04 / Industry research</small>Mining 360 ↗<span
-                >Mineral processing & market research</span
-              >
-            </button>
-          </article>
-        </div>
-      </section>
-      <div class="labLink">
-        <section class="wrap">
-          <div>
-            <div class="label">Collaborative case study · YouTube Studio</div>
-            <h2>Beyond the <em>views</em></h2>
-            <p>
-              Does the video with the most views also earn the most watch time?
-              Explore how we compared reach, viewing time and subscriber change
-              on my channel.
-            </p>
-            <a class="pill" href="lab.html">Open Creator Lab ↗</a>
-          </div>
-          <div aria-hidden="true" class="wave"></div>
-        </section>
-      </div>
-      <section class="wrap" id="journey">
-        <div class="label">02 / Engineering</div>
-        <h2>From records to <em>decisions</em></h2>
-        <div class="career">
           <img
-            src="office.webp"
-            srcset="office-sm.webp 520w, office.webp 864w"
-            sizes="(max-width:760px) 90vw,40vw"
-            loading="lazy"
-            width="864"
-            height="928"
-            alt="Indu at bp"
+            class="portrait"
+            src="profile.webp"
+            srcset="profile-sm.webp 256w, profile.webp 640w"
+            sizes="(max-width:700px) 100px, 280px"
+            alt="Indu Patel"
+            width="640"
+            height="640"
+            fetchpriority="high"
           />
-          <div>
-            <small>1 June – 24 July 2026</small>
-            <h3>Integrity management at bp</h3>
+          <div class="profileCopy">
             <p>
-              I supported inspection planning and validated engineering records.
-              A question I bring to product analysis comes from that work. Can
-              someone trace this decision back to its inputs?
+              I study Mineral and Metallurgical Engineering at
+              <strong>IIT (ISM) Dhanbad</strong>. I’ve worked on data validation
+              at bp and product research at Mining 360.
             </p>
-            <button class="outline pill" data-open="bp">
-              Internship notes ↗
-            </button>
-            <div class="timeline">
-              <button data-open="mining">
-                <small>1 Dec 2025 – 30 Jan 2026</small>Mining 360 · Research
-                Intern ↗
+            <div class="actions">
+              <a class="pill" href="#work">Explore projects <span>↓</span></a
+              ><button class="pill outline" data-open="overview">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5" /></svg
+                >View résumé
               </button>
-              <p>
-                I contributed to limestone calcination research and process flow
-                diagrams, and compared mining products against customer needs.
-              </p>
+            </div>
+            <div class="social">
+              <a href="https://www.linkedin.com/in/indu-patel-181925290/"
+                >LinkedIn ↗</a
+              ><a href="https://github.com/indupatel65">GitHub ↗</a
+              ><a href="mailto:iamindupatel@gmail.com">Email ↗</a>
             </div>
           </div>
         </div>
+      </div>
+      <div class="facts">
+        <div class="wrap">
+          <a href="#about"
+            ><svg viewBox="0 0 24 24">
+              <path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7" /></svg
+            ><span
+              >IIT (ISM) Dhanbad<small>B.Tech. · Class of 2027</small></span
+            ></a
+          >
+          <a href="#journey"
+            ><svg viewBox="0 0 24 24">
+              <path d="M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0m-9 0v4" /></svg
+            ><span
+              >bp & Mining 360<small>Engineering internships</small></span
+            ></a
+          >
+          <a href="#about"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M7 3h10v7a5 5 0 1 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 3v5m-5 1h10"
+              /></svg
+            ><span>Top 100<small>Flipkart Runway S5</small></span></a
+          >
+          <a href="#about"
+            ><svg viewBox="0 0 24 24">
+              <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18" /></svg
+            ><span>300+ problems<small>Competitive programming</small></span></a
+          >
+        </div>
+      </div>
+      <section id="work" class="wrap">
+        <div class="sectionHead">
+          <h2>Selected projects</h2>
+          <div class="paths" role="group" aria-label="Filter projects">
+            <button aria-pressed="true">All</button
+            ><button aria-pressed="false">Analytics</button
+            ><button aria-pressed="false">Product design</button>
+          </div>
+        </div>
+        <div class="grid">
+          <article data-type="1">
+            <button data-open="sales">
+              <span class="preview commerce"
+                ><img
+                  width="1311"
+                  height="748"
+                  src="assets/dashboard.png"
+                  alt="Power BI outlet sales dashboard"
+              /></span>
+              <span class="meta">Business intelligence</span
+              ><span class="projectTitle">Quick-commerce sales</span
+              ><span class="desc"
+                >Which outlets lead when sales are adjusted for store count?
+                Explore 8,523 records across 10 outlets.</span
+              ><span class="tags">Power BI · Excel · SQL</span
+              ><span class="caseLink">Explore dashboard →</span>
+            </button>
+          </article>
+          <article data-type="1">
+            <button data-open="customer">
+              <span class="preview customer"
+                ><span class="chartCard"
+                  ><span class="donut">55.6%</span
+                  ><span
+                    >Customer360<small>High-risk segment</small></span
+                  ></span
+                ></span
+              >
+              <span class="meta">Machine learning</span
+              ><span class="projectTitle">Customer360</span
+              ><span class="desc"
+                >Combine churn risk, estimated customer value and segmentation
+                to prioritize retention research.</span
+              ><span class="tags">Python · LightGBM · K-means</span
+              ><span class="caseLink">Review models →</span>
+            </button>
+          </article>
+          <article data-type="2">
+            <button data-open="rail">
+              <span class="preview rail"
+                ><img
+                  width="1100"
+                  height="610"
+                  src="rail.webp"
+                  alt="IRCTC mobile interface concepts for home and train booking"
+              /></span>
+              <span class="meta">Product design</span
+              ><span class="projectTitle">IRCTC booking redesign</span
+              ><span class="desc"
+                >How might a first-time passenger find a train before signing
+                in? An independent mobile design study.</span
+              ><span class="tags">Figma · Interviews · Prototyping</span
+              ><span class="caseLink">View case study →</span>
+            </button>
+          </article>
+        </div>
       </section>
-      <div id="beyond">
-        <section class="wrap split">
+      <section class="wrap" id="journey">
+        <h2>Professional experience</h2>
+        <div class="experience">
           <div>
-            <div class="label">03 &nbsp; / &nbsp; Josh Talks JEE</div>
-            <h2>One month <em>to go</em></h2>
+            <small>Jun — Jul 2026</small>
+            <h3>bp</h3>
+          </div>
+          <div>
+            <h4>Integrity Management Intern</h4>
             <p>
-              What would you do with one month left before the JEE? On Josh
-              Talks JEE, I shared five tips for students preparing for the 2024
-              exam.
+              I supported inspection planning and checked engineering records
+              for consistency. That work taught me to trace decisions back to
+              their source data.
+            </p>
+            <button data-open="bp">Internship overview →</button>
+          </div>
+          <img
+            loading="lazy"
+            src="office-sm.webp"
+            width="520"
+            height="559"
+            alt="Indu at the bp office"
+          />
+        </div>
+        <div class="experience">
+          <div>
+            <small>Dec 2025 — Jan 2026</small>
+            <h3>Mining 360 Services</h3>
+          </div>
+          <div>
+            <h4>Research Intern</h4>
+            <p>
+              I contributed to a paper on limestone calcination and prepared
+              technical notes and process flow diagrams. I also compared 10+
+              mining products against customer needs.
+            </p>
+            <button data-open="mining">Research overview →</button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="skills">
+        <h2>Technical skills</h2>
+        <div class="skillsList">
+          <div>
+            <h3>Data & BI</h3>
+            <p>SQL, Excel, Power BI, Tableau, DAX</p>
+            <button data-open="sales">Outlet analysis ↗</button>
+          </div>
+          <div>
+            <h3>Product research</h3>
+            <p>Product metrics, interviews, feature prioritization, Figma</p>
+            <button data-open="rail">User journeys ↗</button>
+          </div>
+          <div>
+            <h3>Engineering</h3>
+            <p>
+              Metallurgy, mineral processing, data validation, process mapping
+            </p>
+            <button data-open="mining">Industrial research ↗</button>
+          </div>
+          <div>
+            <h3>Models & platforms</h3>
+            <p>Python, scikit-learn, Jupyter, Azure, Snowflake</p>
+            <button data-open="customer">Customer modeling ↗</button>
+          </div>
+        </div>
+      </section>
+      <section id="lab" class="wrap">
+        <div class="feature">
+          <div>
+            <div class="meta">Analytics Lab / Collaborative study</div>
+            <h2>YouTube growth & content performance</h2>
+            <p>
+              Which videos reach more viewers, and which earn more viewing time?
+              We checked overlapping Studio exports and compared discovery,
+              engagement and subscriber change.
+            </p>
+            <a class="pill" href="lab.html">Open analytics case study ↗</a>
+          </div>
+          <!--LABFIGURE-->
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <h2>About & leadership</h2>
+        <p>
+          I’m working toward a product analyst role after graduating in May
+          2027. I’m also interested in industrial research, particularly in
+          metallurgy and energy.
+        </p>
+        <dl>
+          <dt>Flipkart Runway</dt>
+          <dd>Selected for the top 100 in Season 5.</dd>
+          <dt>Student Senate</dt>
+          <dd>Elected to represent a cohort of 1,200+ students.</dd>
+          <dt>Competitive programming</dt>
+          <dd>
+            Solved 300+ problems. Reached 1500+ on CodeChef and 1300+ on
+            Codeforces.
+          </dd>
+          <dt>Campus & sport</dt>
+          <dd>
+            Helped organize a blood drive, volunteered at campus festivals and
+            competed in state-level judo.
+          </dd>
+        </dl>
+      </section>
+      <section id="beyond" class="wrap">
+        <h2>Public speaking & communication</h2>
+        <div class="talk">
+          <button
+            class="video"
+            data-video="26k82g0iTzI"
+            aria-label="Play Josh Talks JEE"
+          >
+            <div>
+              <img
+                alt=""
+                loading="lazy"
+                src="https://i.ytimg.com/vi/26k82g0iTzI/hqdefault.jpg"
+              />
+            </div>
+          </button>
+          <div>
+            <h3>Josh Talks JEE</h3>
+            <p>
+              For students preparing for JEE 2024, I shared five tips for
+              organizing their final month of preparation.
             </p>
             <a href="https://youtu.be/26k82g0iTzI">Watch on YouTube ↗</a>
           </div>
-          <button class="video" data-video="26k82g0iTzI">
-            Play Josh Talks JEE
-          </button>
-        </section>
-      </div>
-      <!--CREATOR-->
-      <section class="wrap split" id="about">
-        <div>
-          <div class="label">05 / About me</div>
-          <h2>Off the <em>clock</em></h2>
-          <p>
-            I study Mineral and Metallurgical Engineering at IIT (ISM) Dhanbad.
-            I’m pursuing product analytics and exploring opportunities in
-            metallurgy, mining and energy.
-          </p>
-          <details open>
-            <summary>Representing my class</summary>
-            I was elected to represent 1,200+ students in the Student Senate. I
-            also helped organize a blood drive and volunteered at campus
-            festivals.
-          </details>
-          <details>
-            <summary>Competitions & code</summary>
-            Top 100 in Flipkart Runway Season 5. I’ve solved 300+ coding
-            problems, reaching 1500+ on CodeChef and 1300+ on Codeforces.
-          </details>
-          <details>
-            <summary>From the mat to the court</summary>
-            I competed in judo at state level and play badminton. On campus,
-            I’ve also been part of Fast Forward India and the Astronomy Club.
-          </details>
         </div>
-        <img
-          src="personal.webp"
-          srcset="personal-sm.webp 520w, personal.webp 1040w"
-          sizes="(max-width:760px) 90vw,40vw"
-          width="1040"
-          height="1270"
-          loading="lazy"
-          alt="Indu seated among pink columns"
-        />
       </section>
+      <!--CREATOR-->
       <footer id="contact">
-        <section class="wrap">
-          <div class="label">06 &nbsp; / &nbsp; Contact</div>
-          <h2>Let’s <em>talk.</em></h2>
-          <p>
-            I’m looking for product analyst opportunities, especially where
-            customer research meets data.
-          </p>
-          <a class="mail" href="mailto:iamindupatel@gmail.com"
-            >iamindupatel@gmail.com ↗</a
-          >
+        <div class="wrap">
+          <div>
+            <h2>Contact</h2>
+            <p>For product analytics and engineering opportunities</p>
+            <a class="mail" href="mailto:iamindupatel@gmail.com"
+              >iamindupatel@gmail.com ↗</a
+            >
+          </div>
           <div class="social">
             <a href="https://www.linkedin.com/in/indu-patel-181925290/"
               >LinkedIn ↗</a
             ><a href="https://github.com/indupatel65">GitHub ↗</a
             ><a href="#top">Back to top ↑</a>
           </div>
-        </section>
+        </div>
       </footer>
     </main>
+    <dialog id="customer">
+      <small>Customer360 / Python</small>
+      <h2>Which customers need attention?</h2>
+      <p>
+        Churn risk and estimated lifetime value answer different questions.
+        Together they can help a team decide which customer groups to
+        investigate first.
+      </p>
+      <h3>Three modeling tasks</h3>
+      <dl>
+        <dt>Risk</dt>
+        <dd>
+          Classify churn with LightGBM and compare alternatives on a held-out
+          split.
+        </dd>
+        <dt>Value</dt>
+        <dd>Estimate customer lifetime value with a CatBoost regressor.</dd>
+        <dt>Segments</dt>
+        <dd>
+          Compare K-means and Gaussian mixtures. The clustering notebook fits
+          three groups.
+        </dd>
+      </dl>
+      <h3>Interpreting the output</h3>
+      <p>
+        The notebook’s later business breakdown labels 55.6% of the sample high
+        risk. These five business labels are distinct from the three model
+        clusters. The share describes a classification, not an observed churn
+        rate.
+      </p>
+      <h3>Recommended validation</h3>
+      <p>
+        Check calibration on a later cohort and compare targeted outreach with a
+        randomized holdout before estimating incremental retention.
+      </p>
+      <a href="https://github.com/indupatel65/Customer360"
+        >View the notebooks on GitHub ↗</a
+      >
+    </dialog>
+
     <dialog id="overview">
-      <h2>Indu <em>Patel</em></h2>
+      <h2>Indu Patel</h2>
       <a href="mailto:iamindupatel@gmail.com">iamindupatel@gmail.com</a>
       <p>
         Product analyst candidate with experience in industrial data and market
@@ -363,7 +451,7 @@
         SQL · Excel · Tableau · DAX · Snowflake · Azure · User research ·
         Product metrics
       </p>
-      <h3>Beyond work</h3>
+      <h3>Leadership & achievements</h3>
       <p>
         Flipkart Runway S5 top 100 · Student Senate representative for 1,200+
         students · Josh Talks JEE speaker · Fast Forward India volunteer
@@ -374,7 +462,7 @@
       >
     </dialog>
     <dialog id="sales">
-      <h2>Outlet <em>analytics</em></h2>
+      <h2>Quick-commerce sales</h2>
       <p>
         Which stores and products account for the most sales? This educational
         Power BI report brings product mix, ratings and outlet characteristics
@@ -401,6 +489,18 @@
         selection. Ratings are averaged across records. Dollar signs follow the
         original dashboard.
       </p>
+      <h3>Method & definitions</h3>
+      <p>
+        I used Excel and SQL to analyze the data. The repository includes the
+        workbook and Power BI report. The original queries are unavailable. This
+        explorer groups the workbook by tier, outlet and item category. Sales
+        per outlet divides the filtered sum by the number of represented
+        outlets. Each record describes an item at an outlet.
+      </p>
+      <a
+        href="https://github.com/indupatel65/Quick-Commerce-Sales-Outlet-Performance-Analysis"
+        >Project repository ↗</a
+      >
       <h3>Original Power BI report</h3>
       <a href="assets/dashboard.png"
         ><img
@@ -421,10 +521,17 @@
       </p>
     </dialog>
     <dialog id="rail">
-      <h2>Rail <em>booking</em></h2>
+      <h2>IRCTC booking redesign</h2>
       How can a new passenger explore trains before creating an account? This
       independent IRCTC concept uses interviews, personas, task flows and
       wireframes to explore the journey in Figma.
+      <img
+        src="rail.webp"
+        width="1100"
+        height="610"
+        loading="lazy"
+        alt="Proposed IRCTC home and train search screens"
+      />
       <h3>What passengers wanted to keep</h3>
       <p>
         Travellers valued saved passenger details and coach selection. They also
@@ -454,13 +561,7 @@
         other services. I’d also test a favourites shortcut and additional
         payment methods.
       </p>
-      <img
-        loading="lazy"
-        width="1100"
-        height="610"
-        src="rail.webp"
-        alt="Home screen and dedicated train screen in the proposed design"
-      /><a href="assets/irctc.png">View the original design board ↗</a>
+      <a href="assets/irctc.png">View the original design board ↗</a>
       <h3>Design trade-off</h3>
       More entry options could make the first decision harder. I’d test whether
       new passengers can find a train as guests and understand when login
@@ -468,7 +569,7 @@
       IRCTC endorsement.
     </dialog>
     <dialog id="bp">
-      <h2>Data <em>integrity</em></h2>
+      <h2>Integrity management at bp</h2>
       <img
         loading="lazy"
         src="team.webp"
@@ -487,7 +588,7 @@
       inputs?
     </dialog>
     <dialog id="mining">
-      <h2>Mining <em>360</em></h2>
+      <h2>Mining 360</h2>
       <small>Research Intern · 1 Dec 2025 – 30 Jan 2026</small>
       <p>
         I contributed to a research paper on limestone calcination, technical

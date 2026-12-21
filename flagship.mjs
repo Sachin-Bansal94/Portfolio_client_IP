@@ -33,14 +33,36 @@ try {
     }
     if (lab) {
       await shot("trend", ".band");
+      await shot("scatter", ".scatterPanel");
+      const initial = await p.locator("#scatter .midpoint").textContent();
+      await p.selectOption("#scaling", "sqrt");
+      assert.notEqual(
+        initial,
+        await p.locator("#scatter .midpoint").textContent(),
+      );
+      await shot("scatter-sqrt", ".scatterPanel");
+      assert.equal(
+        await p.locator("#scatter span").count(),
+        expected[0].records.filter((v) => v.m[0] != null && v.m[1] != null)
+          .length,
+      );
+      await p.locator("#cursor").press("Home");
+      assert.equal(await p.locator("#cursor").inputValue(), "0");
+      await p.locator("#cursor").press("ArrowRight");
+      assert.equal(await p.locator("#cursor").inputValue(), "1");
+      assert((await p.locator("#readout").textContent()).includes("2019-01"));
+      await p.fill("#search", "No such video");
+      assert.equal(await p.locator("#scatter span").count(), 0);
+      assert.equal(await p.locator("#scatter").getAttribute("data-x"), null);
+      await p.click("#reset");
       assert.equal(
         await p.locator("#kpis strong").first().textContent(),
         expected[0].total[0].toLocaleString("en-US"),
       );
       await p.click("text=Quarterly");
-      assert.equal(await p.locator("#plot i").count(), 33);
+      assert.equal(await p.locator("#trend tr").count(), 34);
       await p.click("text=Recent");
-      assert.equal(await p.locator("#plot i").count(), 28);
+      assert.equal(await p.locator("#trend tr").count(), 29);
       await p.selectOption("#segment", { index: 2 });
       await p.fill("#search", "Farewell");
       assert.equal(await p.locator("#leaders tr").count(), 2);
@@ -56,18 +78,26 @@ try {
       await shot("nightlab");
       await p.click("#theme");
     } else {
-      for (const [i, id] of ["analyst", "engineer", "creator"].entries()) {
-        await p.locator(".facetsNav button").nth(i).focus();
-        await p.keyboard.press("Enter");
-        assert.equal(
-          await p.locator("article:visible").count(),
-          i === 2 ? 4 : 2,
-        );
-        await p.evaluate(() => scrollTo(0, 0));
-        await shot(id);
+      for (const id of [
+        "sales",
+        "rail",
+        "customer",
+        "bp",
+        "mining",
+        "overview",
+      ]) {
+        await p
+          .locator('[data-open="' + id + '"]')
+          .first()
+          .click();
+        await p.waitForSelector("#" + id + "[open]");
+        await shot(id, "#" + id);
+        await p.keyboard.press("Escape");
       }
       for (const id of [
         "journey",
+        "skills",
+        "lab",
         "about",
         "work",
         "contact",
@@ -75,6 +105,8 @@ try {
         "youtube",
       ])
         await shot(id, "#" + id);
+      await p.setViewportSize({ width: 768, height: 1024 });
+      await shot("work-tablet", "#work");
     }
     const result = await new AxeBuilder({ page: p }).analyze();
     console.log(

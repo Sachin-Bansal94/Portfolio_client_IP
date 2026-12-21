@@ -1,4 +1,4 @@
-import { studio, comparison } from "./creator.mjs";
+import { studio, comparison, labFigure } from "./creator.mjs";
 import sharp from "sharp";
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 mkdirSync("dist/assets", { recursive: true });
@@ -10,18 +10,14 @@ for (const f of [
   "assets/irctc.png",
 ])
   copyFileSync(f, "dist/" + f);
-for (const [pkg, file, name] of [
-  ["@fontsource-variable/manrope", "manrope-latin-wght-normal", "sans"],
-  [
-    "@fontsource/instrument-serif",
-    "instrument-serif-latin-400-italic",
-    "italic",
-  ],
-]) {
-  const base = "node_modules/" + pkg;
-  copyFileSync(base + "/files/" + file + ".woff2", "dist/" + name + ".woff2");
-  copyFileSync(base + "/LICENSE", "dist/" + name + "-license.txt");
-}
+copyFileSync(
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  "dist/sans.woff2",
+);
+copyFileSync(
+  "node_modules/@fontsource-variable/manrope/LICENSE",
+  "dist/sans-license.txt",
+);
 const groups = JSON.parse(readFileSync("assets/totals.json", "utf8"));
 writeFileSync(
   "dist/app.js",
@@ -54,6 +50,7 @@ for (const page of approved.pages) {
   locations.push(`<url><loc>${canonical}</loc></url>`);
   const html = readFileSync(page, "utf8")
     .replaceAll("BASE_URL", url)
+    .replace("<!--LABFIGURE-->", labFigure())
     .replace("<!--CREATOR-->", page === "index.html" ? studio() : comparison())
     .replace(
       "</head>",

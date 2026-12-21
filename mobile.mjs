@@ -10,8 +10,8 @@ try {
   for (const id of ["journey", "about", "beyond", "youtube", "contact"]) {
     await p.goto("http://127.0.0.1:8147/#top");
     await p.evaluate(() => document.fonts.ready);
-    if (id === "youtube") await p.evaluate(() => (location.hash = "youtube"));
-    else if (id === "contact") await p.tap('header a[href="#contact"]');
+    if (id === "youtube" || id === "beyond")
+      await p.evaluate((key) => (location.hash = key), id);
     else {
       await p.tap("#menu");
       await p.tap('nav a[href="#' + id + '"]');

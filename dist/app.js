@@ -33,22 +33,18 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const paths = [...document.querySelectorAll(".paths button")];
-const skills = [
-  $("#skills").textContent,
-  "SQL · Power BI · Excel · Tableau · Figma · Product metrics · User research",
-  "Mineral and metallurgical engineering · Data validation · Inspection planning · Competitive analysis",
-];
 paths.forEach(
   (button, index) =>
     (button.onclick = () => {
       paths.forEach((item) =>
         item.setAttribute("aria-pressed", item === button),
       );
-      $("#skills").textContent = skills[index];
-      document.querySelectorAll("article").forEach((item, i) => {
-        item.hidden = index !== 0 && Math.floor(i / 2) !== index - 1;
-        item.classList.toggle("show", !item.hidden);
-      });
+      document
+        .querySelectorAll("#work article")
+        .forEach(
+          (item) =>
+            (item.hidden = index !== 0 && Number(item.dataset.type) !== index),
+        );
     }),
 );
 document.querySelectorAll("dialog").forEach((dialog) => {
@@ -66,6 +62,7 @@ document.querySelectorAll("[data-open]").forEach(
   (button) =>
     (button.onclick = () => {
       if (nav.classList.contains("open")) menu.focus();
+      if (button.dataset.open === "sales") prepareSales();
       $("#" + button.dataset.open).showModal();
     }),
 );
@@ -74,20 +71,19 @@ player.onclose = () => player.querySelector("iframe")?.remove();
 document.querySelectorAll("[data-video]").forEach((button) => {
   const id = button.dataset.video,
     title = button.getAttribute("aria-label") || button.textContent;
-  const frame = document.createElement("div"),
-    img = new Image();
-  img.loading = "lazy";
-  img.alt = "";
+  const frame = button.querySelector("div");
+  const img = frame.querySelector("img");
   const base = "https://i.ytimg.com/vi/" + id + "/";
-  const highRes = ["ujla3ecgerI", "EIfCKQojC-0"].includes(id);
   img.onerror = () => {
     if (img.src.endsWith("/maxresdefault.jpg"))
       img.src = base + "hqdefault.jpg";
-    else img.remove();
+    else {
+      img.remove();
+      frame.classList.add("fallback");
+      frame.textContent = title;
+    }
   };
-  img.src = base + (highRes ? "maxresdefault.jpg" : "hqdefault.jpg");
-  frame.append(img);
-  button.prepend(frame);
+  if (img.complete && !img.naturalWidth) img.onerror();
   button.onclick = () => {
     const video = document.createElement("iframe");
     video.title = title;
@@ -136,10 +132,16 @@ document.querySelector(".deck").addEventListener("keydown", (event) => {
 });
 const tier = $("#tier"),
   category = $("#category");
-for (const select of [tier, category]) {
-  for (const value of [...new Set(groups.map((row) => row[select.id]))].sort())
-    select.add(new Option(value, value));
-  select.onchange = renderSales;
+function prepareSales() {
+  if (tier.options.length > 1) return;
+  for (const select of [tier, category]) {
+    for (const value of [
+      ...new Set(groups.map((row) => row[select.id])),
+    ].sort())
+      select.add(new Option(value, value));
+    select.onchange = renderSales;
+  }
+  renderSales();
 }
 function renderSales() {
   const outlets = new Map();
@@ -157,8 +159,8 @@ function renderSales() {
     sales += row.sales;
     outlets.set(row.outlet, (outlets.get(row.outlet) || 0) + row.sales);
   }
-  const money = (value) =>
-    "$" + value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  const whole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  const money = (value) => "$" + whole.format(value);
   const ranking = $("#ranking");
   ranking.replaceChildren();
   const summary = $("#summary");
@@ -170,7 +172,7 @@ function renderSales() {
   for (const [label, value] of [
     ["Sales", money(sales)],
     ["Per outlet", money(sales / outlets.size)],
-    ["Records", count.toLocaleString("en-US")],
+    ["Records", whole.format(count)],
     ["Avg. rating", (ratings / count).toFixed(2)],
   ]) {
     const metric = document.createElement("div");
@@ -188,34 +190,3 @@ function renderSales() {
     ranking.append(line);
   }
 }
-renderSales();
-
-const dimensions = [...document.querySelectorAll(".facetsNav button")];
-const routes = [
-  [
-    "How does outlet count change the sales story?",
-    "Explore analysis ↘",
-    "#work",
-  ],
-  [
-    "What makes an engineering record useful?",
-    "Visit bp & Mining 360 ↘",
-    "#journey",
-  ],
-  [
-    "From sharing JEE advice to studying audience behaviour.",
-    "Watch my talk ↘",
-    "#beyond",
-  ],
-];
-dimensions.forEach(
-  (button, i) =>
-    (button.onclick = () => {
-      dimensions.forEach((b) => b.setAttribute("aria-pressed", b === button));
-      const [question, label, url] = routes[i];
-      $(".route span").textContent = question;
-      $(".route a").textContent = label;
-      $(".route a").href = url;
-      paths[[1, 2, 0][i]].click();
-    }),
-);

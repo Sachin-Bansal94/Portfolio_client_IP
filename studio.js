@@ -40,18 +40,13 @@ function chart(mode) {
   points = [...series];
   const peak = Math.max(...series.values());
   q("#scale").textContent = "Scale · 0 to " + fmt(peak) + " views";
-  q("#plot").innerHTML = points
-    .map(
-      ([k, v]) =>
-        '<i title="' +
-        k +
-        " · " +
-        fmt(v) +
-        '" style="height:' +
-        (100 * v) / peak +
-        '%"></i>',
-    )
-    .join("");
+  const coordinates = points.map(([, v], i) => [
+    (1000 * i) / (points.length - 1),
+    200 - (200 * v) / Math.max(1, peak),
+  ]);
+  const path = coordinates.map((x) => x.join(",")).join(" ");
+  q("#plot").innerHTML =
+    `<svg aria-hidden="true" viewBox="0 0 1000 200" preserveAspectRatio="none"><polygon points="0,200 ${path} 1000,200" /><polyline points="${path}" /></svg><div class="pointMarker"></div>`;
   q("#trend").innerHTML =
     cells(["Period", "Views"], "th") +
     points.map(([k, v]) => cells([k, fmt(v)])).join("");
@@ -64,8 +59,10 @@ function chart(mode) {
     const [period, views] = points[cursor.value];
     q("#readout").textContent = period + " · " + fmt(views) + " views";
     cursor.setAttribute("aria-valuetext", q("#readout").textContent);
-    q("#plot .active")?.classList.remove("active");
-    q("#plot").children[cursor.value].classList.add("active");
+    const [x, y] = coordinates[Number(cursor.value)];
+    const marker = q(".pointMarker");
+    marker.style.left = x / 10 + "%";
+    marker.style.top = y / 2 + "%";
   };
   cursor.oninput();
   q("#plot").onpointermove = (e) => {
@@ -79,6 +76,41 @@ function chart(mode) {
     .querySelectorAll("button")
     .forEach((b) => b.setAttribute("aria-pressed", b.textContent === mode));
 }
+function plotVideos(rows) {
+  const videos = rows.filter((v) => v.m[0] != null && v.m[1] != null);
+  const graph = q("#scatter"),
+    label = q("#pointLabel");
+  graph.replaceChildren();
+  label.textContent = "No matching videos with reported views and hours.";
+  delete graph.dataset.x;
+  delete graph.dataset.y;
+  if (!videos.length) return;
+  const maxX = Math.max(1, ...videos.map((v) => v.m[0]));
+  const maxY = Math.max(0.0001, ...videos.map((v) => v.m[1]));
+  const scale = q("#scaling").value === "sqrt" ? Math.sqrt : (value) => value;
+  graph.dataset.x = "0 – " + fmt(maxX) + " views";
+  graph.dataset.y = "0 – " + fmt(maxY, 4) + " watch hours";
+  const fraction = q("#scaling").value === "sqrt" ? 0.25 : 0.5;
+  const tick = document.createElement("small");
+  tick.className = "midpoint";
+  tick.textContent = fmt(maxY * fraction, 3) + " h";
+  graph.append(tick);
+  const show = (v, point) => {
+    graph.querySelector(".active")?.classList.remove("active");
+    point.classList.add("active");
+    label.textContent =
+      v.name + " · " + fmt(v.m[0]) + " views · " + fmt(v.m[1], 4) + " hours";
+  };
+  for (const v of videos) {
+    const point = document.createElement("span");
+    point.style.left = 100 * scale(v.m[0] / maxX) + "%";
+    point.style.bottom = 100 * scale(v.m[1] / maxY) + "%";
+    point.onpointerenter = point.onclick = () => show(v, point);
+    point.title = v.name;
+    graph.append(point);
+  }
+  show(videos[0], graph.querySelector("span"));
+}
 function table() {
   const i = q("#sort").selectedIndex,
     segment = q("#segment").selectedIndex;
@@ -91,6 +123,7 @@ function table() {
         (!segment || segment === (v.length <= 60 ? 1 : 2)),
     )
     .sort((a, b) => (rank(b, i) ?? -Infinity) - (rank(a, i) ?? -Infinity));
+  plotVideos(rows);
   const known = rows.filter((r) => r.m[1] != null);
   q("#count").textContent =
     rows.length +
@@ -132,6 +165,7 @@ function table() {
       .join("");
 }
 function reset() {
+  q("#scaling").selectedIndex = 0;
   q("#search").value = "";
   q("#sort").selectedIndex = q("#segment").selectedIndex = 0;
   table();
@@ -173,7 +207,7 @@ function show(index) {
   }
   chart(index ? "Daily" : "Monthly");
   q("#caption").textContent =
-    "Source: daily channel totals. Edge periods may be partial. Reported subscriber change is a period metric. The two windows overlap.";
+    "Based on daily channel totals. Edge periods may be partial. Reported subscriber change is a period metric. The two windows overlap.";
   const top = (i) =>
     records.filter((r) => r.m[i] != null).sort((a, b) => b.m[i] - a.m[i]);
   const lead = top(1)[0],
@@ -191,8 +225,10 @@ function show(index) {
         " of channel watch time from " +
         pct(lead.m[0], views) +
         " of views. " +
-        first.name +
-        " led on views. The five highest-view rows represent " +
+        (first === lead
+          ? "It also led on views."
+          : first.name + " led on views.") +
+        " The five most viewed videos accounted for " +
         pct(five, views) +
         " of channel views.",
     ) +
@@ -231,7 +267,10 @@ function show(index) {
     (cohorts[key] ??= []).push(r);
   }
   q("#cohorts").innerHTML =
-    cells(["Cohort", "Videos", "Known views", "Views", "Hours"], "th") +
+    cells(
+      ["Cohort", "Videos", "Videos with views data", "Views", "Hours"],
+      "th",
+    ) +
     Object.entries(cohorts)
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([k, rows]) => {
@@ -272,10 +311,11 @@ function show(index) {
       "A follow-up worth testing",
       index
         ? "Compare a campus follow-up with another upload of similar length. Track watch hours and subscriber change over matched first weeks. The small sample limits inference."
-        : lead.name +
-            " contributed " +
-            lead.m[2] +
-            " subscriber changes. Test a related follow-up and compare change per 1,000 views with similar uploads over 28 days. Attribution is incomplete.",
+        : "Studio reported a net subscriber change of " +
+            fmt(lead.m[2]) +
+            " for " +
+            lead.name +
+            ". Test a related follow-up and compare change per 1,000 views with similar uploads over 28 days. Attribution is incomplete.",
     );
   reset();
 }
@@ -284,5 +324,6 @@ q("#windows")
   .querySelectorAll("button")
   .forEach((b, i) => (b.onclick = () => show(i)));
 q("#search").oninput = q("#sort").onchange = q("#segment").onchange = table;
+q("#scaling").onchange = table;
 q("#reset").onclick = reset;
 show(0);

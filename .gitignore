@@ -15,3 +15,4 @@ client_assets/
 private/
 *.csv
 __pycache__/
+.playwright-mcp/

@@ -33,7 +33,7 @@
   <div class="insights" aria-live="polite" id="insights"></div>
   <div class="record">
     <div class="label">Video-level analysis</div>
-    <h2>Behind the <em>totals</em></h2>
+    <h2>Video performance</h2>
     <p class="note" id="quality"></p>
     <div class="switches">
       <input
@@ -51,6 +51,26 @@
       ><button id="reset">Reset</button>
     </div>
     <p class="note" aria-live="polite" id="count"></p>
+    <div class="scatterPanel">
+      <div class="controls">
+        <h3>Views vs. watch time</h3>
+        <div class="switches">
+          <label for="scaling">Both axes</label
+          ><select id="scaling">
+            <option value="linear">Linear</option>
+            <option value="sqrt">Square root</option>
+          </select>
+        </div>
+      </div>
+      <p class="note">
+        One point per video with both measures. Select a point for its values or
+        use the leaderboard below. Switch to square root to separate lower
+        values.
+      </p>
+      <div id="scatter"></div>
+      <output id="pointLabel"></output>
+    </div>
+    <h3>Top results</h3>
     <div id="topRows"></div>
     <div
       class="scroll"
@@ -63,7 +83,7 @@
     <p class="note">
       Ranked highest first. A dash means unavailable. Duration is measured in
       seconds, independent of format. Only selected public videos have names.
-      Filters affect this table alone.
+      Filters apply to the scatterplot and rankings.
     </p>
     <details>
       <summary>Publishing and duration breakdown</summary>
