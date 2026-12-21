@@ -29,33 +29,39 @@ writeFileSync(
     ";" +
     readFileSync("app.js", "utf8"),
 );
-const mask = Buffer.from(
-  `<svg width="578" height="534" xmlns="http://www.w3.org/2000/svg"><path d="M44 534L74 389Q84 328 172 305L177 264L187 208L189 177Q207 93 240 63Q268 36 291 57Q320 34 355 86Q368 110 368 187L384 307Q455 319 463 391L503 534Z"/></svg>`,
+const approved = JSON.parse(
+  readFileSync("public-content.json", "utf8").replace(/^\uFEFF/, ""),
 );
-await sharp("assets/portrait.webp")
-  .extract({ left: 8, top: 373, width: 578, height: 534 })
-  .ensureAlpha()
-  .composite([{ input: mask, blend: "dest-in" }])
-  .webp({ quality: 96 })
-  .toFile("dist/indu.webp");
+if (approved.analytics.length)
+  throw Error("Public analytics require a reviewed schema");
+for (const photo of approved.photos)
+  for (const suffix of ["", "-sm"]) {
+    const file = photo + suffix + ".webp";
+    copyFileSync("assets/" + file, "dist/" + file);
+  }
+copyFileSync("lab.css", "dist/lab.css");
 await sharp("assets/irctc.png")
   .extract({ left: 0, top: 1990, width: 1100, height: 610 })
   .webp()
   .toFile("dist/rail.webp");
 const url = process.env.SITE_URL ? new URL("/", process.env.SITE_URL).href : "";
-let html = readFileSync("index.html", "utf8").replaceAll("BASE_URL", url);
-if (url) {
-  html = html.replace(
-    "</head>",
-    `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"></head>`,
-  );
+for (const page of approved.pages) {
+  const canonical = url + (page === "index.html" ? "" : page);
+  let html = readFileSync(page, "utf8").replaceAll("BASE_URL", url);
+  if (url) {
+    html = html.replace(
+      "</head>",
+      `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"></head>`,
+    );
+    writeFileSync(
+      "dist/sitemap.xml",
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}</loc></url><url><loc>${url}lab.html</loc></url></urlset>`,
+    );
+  }
   writeFileSync(
-    "dist/sitemap.xml",
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}</loc></url></urlset>`,
+    "dist/robots.txt",
+    "User-agent: *\nAllow: /" +
+      (url ? "\nSitemap: " + url + "sitemap.xml" : ""),
   );
+  writeFileSync("dist/" + page, html);
 }
-writeFileSync(
-  "dist/robots.txt",
-  "User-agent: *\nAllow: /" + (url ? "\nSitemap: " + url + "sitemap.xml" : ""),
-);
-writeFileSync("dist/index.html", html);

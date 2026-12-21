@@ -8,7 +8,7 @@ const page = await browser.newPage({
 await page.goto(pathToFileURL("dist/index.html").href);
 await page.addStyleTag({
   content:
-    ".actions,header,.seal,.proof{display:none}.hero{height:630px}.intro{height:630px}",
+    ".actions,header,.facetsNav,.route{display:none}.stage.wrap{height:630px}.intro{height:630px}",
 });
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: "dist/share.jpg", quality: 94 });

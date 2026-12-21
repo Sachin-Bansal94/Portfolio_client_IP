@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Beyond the Views · Indu Patel’s Creator Analytics Lab</title>
+    <meta
+      name="description"
+      content="A collaborative YouTube Studio case study exploring discovery, watch time and subscriber change on Indu Patel’s channel."
+    />
+    <meta property="og:title" content="Beyond the Views · Indu Patel" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="BASE_URLshare.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body class="lab">
+    <header>
+      <div class="wrap bar">
+        <a href="index.html" class="brand"
+          ><img src="mark.svg" width="40" height="40" alt="" />Indu Patel</a
+        >
+        <div class="tools">
+          <a href="index.html#work">← Work</a
+          ><button id="theme" aria-label="Dark theme" aria-pressed="false">
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+    <script>
+      const theme = document.querySelector("#theme");
+      function change(dark) {
+        document.body.classList.toggle("dark", dark);
+        theme.setAttribute("aria-pressed", dark);
+      }
+      try {
+        change(localStorage.theme === "dark");
+      } catch {}
+      theme.onclick = () => {
+        change(!document.body.classList.contains("dark"));
+        try {
+          localStorage.theme = document.body.classList.contains("dark")
+            ? "dark"
+            : "light";
+        } catch {}
+      };
+    </script>
+    <main class="wrap">
+      <div class="opening">
+        <div class="label">
+          Creator analytics lab &nbsp; / &nbsp; Collaborative study
+        </div>
+        <h1>Beyond the <em>views</em></h1>
+        <p>
+          What should a creator make next? We compared reach, time spent
+          watching and subscriber change on Indu’s YouTube channel. The Josh
+          Talks appearance belongs to a separate channel.
+        </p>
+      </div>
+      <!--REVIEW-->
+      <section class="method">
+        <div>
+          <div class="label">Research design</div>
+          <h2>What counts <em>as success?</em></h2>
+        </div>
+        <div>
+          <h3>Discovery</h3>
+          <p>
+            Impressions count thumbnail displays tracked by YouTube. We use
+            Studio’s reported click-through rate for each period. A high-reach
+            video with a lower rate is a candidate for a thumbnail test.
+          </p>
+          <h3>Time spent</h3>
+          <p>
+            We divide watch hours by views and multiply by 3,600 to estimate
+            seconds watched per view. This tells us the average, without showing
+            where viewers leave.
+          </p>
+          <h3>Audience growth</h3>
+          <p>
+            Subscriber change per 1,000 views helps compare uploads of different
+            sizes. Small audiences can produce volatile rates, so we keep the
+            view count beside the change.
+          </p>
+        </div>
+      </section>
+      <section class="method">
+        <div>
+          <div class="label">Behind the analysis</div>
+          <h2>From exports <em>to evidence</em></h2>
+        </div>
+        <div>
+          <h3>Separate two snapshots</h3>
+          <p>
+            The recent window sits inside the historical export. We checked
+            every overlapping day and kept both snapshots separate. We removed
+            the channel total before comparing individual videos.
+          </p>
+          <h3>Reconcile the daily series</h3>
+          <p>
+            We used daily channel totals for trends. The chart file only covers
+            selected content, and some video rows have incomplete metrics. We
+            kept missing values separate from measured zeros.
+          </p>
+          <h3>Plan a controlled test</h3>
+          <p>
+            Compare two thumbnail treatments on the same eligible video. Keep
+            the title fixed and set the test window in advance. Evaluate watch
+            time alongside clicks, then repeat on similar uploads before making
+            a broader change.
+          </p>
+          <a href="index.html#youtube" class="pill">Visit the studio ↗</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

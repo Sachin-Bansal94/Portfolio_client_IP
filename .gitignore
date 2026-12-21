@@ -11,3 +11,7 @@ PROJECT_STATUS.md
 *.zip
 *.pdf
 !dist/Indu-Patel-profile.pdf
+client_assets/
+private/
+*.csv
+__pycache__/

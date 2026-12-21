@@ -13,6 +13,7 @@
     "build": "node build.mjs && node export.mjs",
     "test": "node test.mjs",
     "audit": "node audit.mjs",
-    "lint": "prettier --check *.mjs app.js style.css index.html"
+    "lint": "prettier --check *.mjs *.js *.css *.html",
+    "review": "python analytics.py && npm run build && node preview.mjs"
   }
 }

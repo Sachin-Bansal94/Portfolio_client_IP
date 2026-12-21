@@ -87,7 +87,8 @@ document.querySelectorAll("[data-video]").forEach((button) => {
     video.title = title;
     video.allow = "autoplay; encrypted-media; picture-in-picture";
     video.allowFullscreen = true;
-    video.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    video.src =
+      "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1";
     player.querySelector("h3").textContent = title;
     player.querySelector("a").href = "https://youtu.be/" + id;
     player.querySelector("a").before(video);
@@ -150,3 +151,33 @@ function renderSales() {
   }
 }
 renderSales();
+
+const dimensions = [...document.querySelectorAll(".facetsNav button")];
+const routes = [
+  [
+    "How does outlet count change the sales story?",
+    "Explore analysis ↘",
+    "#work",
+  ],
+  [
+    "What makes an engineering record useful?",
+    "Visit bp & Mining 360 ↘",
+    "#journey",
+  ],
+  [
+    "From sharing JEE advice to studying audience behaviour.",
+    "Watch my talk ↘",
+    "#beyond",
+  ],
+];
+dimensions.forEach(
+  (button, i) =>
+    (button.onclick = () => {
+      dimensions.forEach((b) => b.setAttribute("aria-pressed", b === button));
+      const [question, label, url] = routes[i];
+      $(".route span").textContent = question;
+      $(".route a").textContent = label;
+      $(".route a").href = url;
+      paths[[1, 2, 0][i]].click();
+    }),
+);

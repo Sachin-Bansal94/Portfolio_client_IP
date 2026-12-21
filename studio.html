@@ -1,0 +1,86 @@
+<section id="analysis" aria-label="Private Studio analysis">
+  <div class="band">
+    <div class="controls">
+      <div>Private review · 20 Dec 2026</div>
+      <div class="switches" id="windows">
+        <button>Historical</button><button>Recent</button>
+      </div>
+    </div>
+    <p class="note" id="dates"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="controls">
+      <h2 class="chartTitle">Channel views</h2>
+      <div class="switches" id="grain"></div>
+    </div>
+    <output id="readout" for="cursor"></output>
+    <div id="scale"></div>
+    <div id="plot" aria-hidden="true"></div>
+    <input
+      type="range"
+      min="0"
+      id="cursor"
+      aria-label="Explore trend by period"
+    />
+    <div class="axes"></div>
+    <p class="note" id="caption"></p>
+  </div>
+  <details>
+    <summary>View trend as a table</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Trend values">
+      <table id="trend"></table>
+    </div>
+  </details>
+  <div class="insights" aria-live="polite" id="insights"></div>
+  <div class="record">
+    <div class="label">Video-level analysis</div>
+    <h2>Behind the <em>totals</em></h2>
+    <p class="note" id="quality"></p>
+    <div class="switches">
+      <input
+        id="search"
+        type="search"
+        placeholder="Search video labels"
+        aria-label="Search video labels"
+      />
+      <select id="segment" aria-label="Video duration">
+        <option>All durations</option>
+        <option>Up to 60 seconds</option>
+        <option>Over 60 seconds</option>
+      </select>
+      <select id="sort" aria-label="Rank by metric"></select
+      ><button id="reset">Reset</button>
+    </div>
+    <p class="note" aria-live="polite" id="count"></p>
+    <div id="topRows"></div>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Video leaderboard"
+    >
+      <table id="leaders"></table>
+    </div>
+    <p class="note">
+      Ranked highest first. A dash means unavailable. Duration is measured in
+      seconds, independent of format. Only selected public videos have names.
+      Filters affect this table alone.
+    </p>
+    <details>
+      <summary>Publishing and duration breakdown</summary>
+      <div
+        class="scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Publishing cohorts"
+      >
+        <table id="cohorts"></table>
+      </div>
+      <p class="note">
+        Grouped by upload year and duration. Totals include only reported
+        values. Older videos have more opportunity to accumulate views.
+      </p>
+    </details>
+  </div>
+  <p id="durationFinding"></p>
+  <div id="experiments" class="insights"></div>
+</section>

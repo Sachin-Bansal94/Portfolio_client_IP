@@ -1,4 +1,4 @@
-﻿import { launch } from "./browser.mjs";
+import { launch } from "./browser.mjs";
 import assert from "node:assert/strict";
 const browser = await launch();
 try {
@@ -7,7 +7,7 @@ try {
     reducedMotion: "reduce",
     hasTouch: true,
   });
-  for (const id of ["journey", "beyond", "youtube", "contact"]) {
+  for (const id of ["journey", "about", "beyond", "youtube", "contact"]) {
     await p.goto("http://127.0.0.1:8147/#top");
     await p.evaluate(() => document.fonts.ready);
     if (id === "youtube") await p.evaluate(() => (location.hash = "youtube"));

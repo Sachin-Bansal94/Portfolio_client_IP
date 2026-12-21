@@ -1,0 +1,312 @@
+.lab .wrap {
+  max-width: 1220px;
+}
+.lab h1 {
+  font-size: clamp(58px, 9vw, 130px);
+  margin: 24px 0;
+}
+.opening {
+  padding: 6vw 0 3vw;
+}
+.opening p,
+.lab .method p {
+  max-width: 65ch;
+}
+.method {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 8%;
+  border-top: 1px solid var(--line);
+  padding: 6vw 0;
+}
+.method h2 {
+  font-size: clamp(44px, 5vw, 75px);
+}
+.lab h3 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.method p {
+  margin: 8px 0 30px;
+}
+.lab section#analysis {
+  padding: 0 0 70px;
+}
+.lab .band {
+  background: #183831;
+  color: #fff6e7;
+  padding: clamp(18px, 3vw, 44px);
+  border-radius: 24px;
+}
+.dark.lab .band {
+  background: #283933;
+}
+.lab .controls,
+.lab .switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.lab .controls {
+  justify-content: space-between;
+}
+.lab button:not(#theme),
+.lab input,
+.lab select {
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 8px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  max-width: 100%;
+}
+.lab .band button:not(#theme) {
+  background: transparent;
+  border-color: #81998a;
+  color: inherit;
+}
+.lab .band button[aria-pressed="true"]:not(#theme) {
+  background: #f7e4b7;
+  color: #1d342b;
+}
+.lab .kpis {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 30px 0;
+}
+.lab .kpis div {
+  border-top: 1px solid #81998a;
+  padding-top: 14px;
+  font-size: 14px;
+}
+.lab .kpis strong {
+  color: white;
+  font-weight: 500;
+  font-size: clamp(21px, 2.6vw, 38px);
+}
+.lab #plot {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 210px;
+  background: repeating-linear-gradient(
+    to top,
+    #ffffff20 0 1px,
+    transparent 1px 25%
+  );
+}
+.lab #plot i {
+  flex: 1;
+  background: #efc8b3;
+  min-width: 1px;
+  border-radius: 3px 3px 0 0;
+}
+.lab #plot i.active {
+  background: #fffab2;
+  outline: 1px solid #fffab2;
+}
+.lab input[type="range"] {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  accent-color: #ebbe81;
+  background: none;
+}
+.lab .axes {
+  display: flex;
+  justify-content: space-between;
+  color: #f7e4b7;
+  font-size: 13px;
+}
+#readout {
+  display: block;
+  margin: 14px 0;
+  font-size: 20px;
+  color: #fff2ce;
+}
+.lab .note {
+  font-size: 14px;
+  max-width: none;
+  color: var(--muted);
+}
+.lab .band .note {
+  color: #d9e2d8;
+}
+.lab .insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  margin: 42px 0;
+}
+.lab .insights div {
+  padding: 26px;
+  background: var(--rose);
+  border-radius: 16px;
+}
+.lab .insights p {
+  margin: 12px 0;
+  font-size: 16px;
+}
+.lab .scroll {
+  overflow: auto;
+  max-height: 480px;
+  margin: 20px 0;
+}
+.lab table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lab th,
+.lab td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.lab th {
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  color: var(--wine);
+}
+.lab tr > *:first-child {
+  text-align: left;
+}
+.lab .record {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.lab .record h2 {
+  font-size: clamp(44px, 5vw, 76px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #plot i {
+    transition: height 0.25s;
+  }
+}
+@media (max-width: 800px) {
+  .method,
+  .lab .insights {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .opening {
+    padding: 42px 0 20px;
+  }
+  .lab .kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lab .kpis div:first-child {
+    grid-column: 1/-1;
+  }
+  .lab .kpis div:first-child strong {
+    font-size: 40px;
+  }
+  .lab #plot {
+    gap: 1px;
+    height: 155px;
+  }
+  .lab .band {
+    border-radius: 16px;
+  }
+  .lab .controls {
+    align-items: start;
+  }
+  .lab .switches {
+    gap: 5px;
+  }
+  .lab button:not(#theme) {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .lab .record input {
+    width: 100%;
+  }
+  .method {
+    padding: 48px 0;
+  }
+}
+
+.lab .chartTitle {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+#topRows {
+  padding: 12px 0 24px;
+}
+#topRows div {
+  display: grid;
+  grid-template-columns: 120px 1fr 85px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+#topRows span:last-child {
+  text-align: right;
+}
+#topRows b {
+  height: 12px;
+  background: var(--wine);
+  display: block;
+  border-radius: 0 8px 8px 0;
+}
+.lab .opening {
+  padding: 34px 0 16px;
+}
+.lab .opening h1 {
+  font-size: clamp(44px, 7vw, 110px);
+  margin: 16px 0;
+}
+.lab .opening p {
+  max-width: 78ch;
+}
+@media (max-width: 600px) {
+  .lab .opening p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .lab .kpis {
+    margin: 16px 0;
+  }
+  .lab .kpis div {
+    padding-top: 6px;
+  }
+  .lab .opening .label {
+    font-size: 9px;
+  }
+  .lab .band .note {
+    font-size: 12px;
+  }
+  .lab .band .switches {
+    margin-top: 6px;
+  }
+}
+
+#scale {
+  color: #d9e2d8;
+  font-size: 13px;
+  text-align: right;
+  margin-bottom: 6px;
+}
+.lab #leaders tr > *:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+}
+.lab #leaders th:first-child {
+  z-index: 2;
+}
+#durationFinding {
+  max-width: 78ch;
+}
