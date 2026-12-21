@@ -1,4 +1,4 @@
-﻿import { launch } from "./browser.mjs";
+import { launch } from "./browser.mjs";
 import assert from "node:assert/strict";
 const browser = await launch();
 try {
@@ -7,7 +7,10 @@ try {
     reducedMotion: "reduce",
   });
   await page.goto("http://127.0.0.1:8147/");
-  for (const button of await page.locator("#youtube button.video").all()) {
+  for (const cue of await page.locator("#youtube .cue").all()) {
+    await cue.click();
+    const button = page.locator("#youtube .video:visible");
+    assert.equal(await cue.getAttribute("aria-pressed"), "true");
     await button.click();
     const frame = page.frameLocator("#player iframe");
     try {

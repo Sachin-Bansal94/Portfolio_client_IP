@@ -73,13 +73,19 @@ const player = $("#player");
 player.onclose = () => player.querySelector("iframe")?.remove();
 document.querySelectorAll("[data-video]").forEach((button) => {
   const id = button.dataset.video,
-    title = button.textContent;
+    title = button.getAttribute("aria-label") || button.textContent;
   const frame = document.createElement("div"),
     img = new Image();
   img.loading = "lazy";
   img.alt = "";
-  img.onerror = () => img.remove();
-  img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  const base = "https://i.ytimg.com/vi/" + id + "/";
+  const highRes = ["ujla3ecgerI", "EIfCKQojC-0"].includes(id);
+  img.onerror = () => {
+    if (img.src.endsWith("/maxresdefault.jpg"))
+      img.src = base + "hqdefault.jpg";
+    else img.remove();
+  };
+  img.src = base + (highRes ? "maxresdefault.jpg" : "hqdefault.jpg");
   frame.append(img);
   button.prepend(frame);
   button.onclick = () => {
@@ -96,6 +102,38 @@ document.querySelectorAll("[data-video]").forEach((button) => {
   };
 });
 
+// The poster is the only play control. Selecting a chapter never starts audio.
+const queue = [...document.querySelectorAll(".cue")];
+const posters = [...document.querySelectorAll("#youtube .video")];
+let selected = 0;
+function selectClip(index) {
+  selected = (index + queue.length) % queue.length;
+  queue.forEach((btn, i) => {
+    btn.setAttribute("aria-pressed", i === selected);
+    posters[i].hidden = i !== selected;
+  });
+  const label = (n) => String(n).padStart(2, "0");
+  $(".trackName").textContent =
+    label(selected + 1) +
+    " / " +
+    label(queue.length) +
+    " · " +
+    queue[selected].dataset.name;
+}
+queue.forEach((btn, i) => (btn.onclick = () => selectClip(i)));
+document
+  .querySelectorAll(".transport button")
+  .forEach(
+    (btn, i) => (btn.onclick = () => selectClip(selected + (i ? 1 : -1))),
+  );
+document.querySelector(".deck").addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  const inQueue = event.target.closest(".cue");
+  selectClip(selected + (event.key === "ArrowRight" ? 1 : -1));
+  if (inQueue) queue[selected].focus();
+  else if (event.target.closest(".video")) posters[selected].focus();
+});
 const tier = $("#tier"),
   category = $("#category");
 for (const select of [tier, category]) {

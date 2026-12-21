@@ -310,3 +310,154 @@
 #durationFinding {
   max-width: 78ch;
 }
+
+/* Public comparison stays independent of the client review dataset. */
+#compare {
+  padding: 28px 0 70px;
+}
+#compare h2 {
+  font-size: clamp(42px, 5vw, 74px);
+  margin: 0.25em 0 0.55em;
+}
+.comparison {
+  border: none;
+  border-radius: 20px;
+  background: #1a3731;
+  color: #fff8eb;
+  padding: clamp(18px, 3vw, 45px);
+  margin: 0;
+  min-width: 0;
+  position: relative;
+}
+.lab .comparison input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+.comparison label {
+  margin-right: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #b7c9b9;
+  border-radius: 30px;
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+.comparison input:focus-visible + label {
+  outline: 3px solid #ffcd90;
+  outline-offset: 4px;
+}
+.comparison input:checked + label {
+  background: #f9dfac;
+  color: #183831;
+}
+.chartRows {
+  margin: 24px 0;
+}
+.chartRow {
+  display: grid;
+  grid-template-columns: 112px 195px 1fr 85px;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid #b7c9b942;
+  font-size: 16px;
+}
+.chartRow:hover {
+  color: #ffda9e;
+}
+.chartRow .values {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(20px, 2.3vw, 34px);
+  letter-spacing: -0.045em;
+}
+.barTrack {
+  height: 15px;
+  background: #ffffff12;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.barTrack::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #f4bdad;
+  transform-origin: left;
+  transform: scaleX(var(--views));
+  transition:
+    transform 0.45s ease-out,
+    background 0.45s;
+}
+#byTime:checked ~ .chartRows .barTrack::before {
+  background: #f9dfac;
+  transform: scaleX(var(--time));
+}
+.comparison:has(#byTime:checked) .viewMeasure,
+.comparison:has(#byViews:checked) .timeMeasure {
+  display: none;
+}
+.comparison p {
+  color: #f3eade;
+  margin: 0;
+  max-width: 66ch;
+}
+.comparison strong {
+  display: inline;
+  color: #f9dfac;
+  font-size: inherit;
+  letter-spacing: 0;
+}
+.chartFoot {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+@media (max-width: 800px) {
+  .chartRow {
+    grid-template-columns: 80px 1fr auto;
+    gap: 6px 12px;
+    font-size: 14px;
+  }
+  .chartRow .still {
+    grid-row: span 2;
+  }
+  .barTrack {
+    grid-row: 2;
+    grid-column: 2/-1;
+    height: 10px;
+  }
+  .chartRow .values {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .chartFoot {
+    gap: 4px;
+  }
+  .comparison p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 460px) {
+  .chartRow {
+    grid-template-columns: 54px 1fr auto;
+    gap: 8px;
+  }
+  .chartRow .values {
+    font-size: 17px;
+  }
+  .chartRow .still {
+    aspect-ratio: 1;
+  }
+  .comparison label {
+    padding: 0 18px;
+  }
+  .comparison p {
+    font-size: 15px;
+  }
+}

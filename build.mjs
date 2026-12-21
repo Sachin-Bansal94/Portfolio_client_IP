@@ -1,3 +1,4 @@
+import { studio, comparison } from "./creator.mjs";
 import sharp from "sharp";
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 mkdirSync("dist/assets", { recursive: true });
@@ -53,6 +54,7 @@ for (const page of approved.pages) {
   locations.push(`<url><loc>${canonical}</loc></url>`);
   const html = readFileSync(page, "utf8")
     .replaceAll("BASE_URL", url)
+    .replace("<!--CREATOR-->", page === "index.html" ? studio() : comparison())
     .replace(
       "</head>",
       `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"></head>`,
